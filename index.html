@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bloque 6 - Bienio Liberal y Reformas</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#eef6ee;
+    color:#222;
+}
+
+header{
+    background:linear-gradient(135deg,#1d4d2d,#3d8a57);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{
+    margin:0;
+    font-size:42px;
+}
+
+header p{
+    font-size:20px;
+}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.score{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    font-size:28px;
+    margin-bottom:30px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.info{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:30px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.temas{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.tema{
+    background:#dcefdc;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.section-title{
+    background:#1d4d2d;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    margin:35px 0 20px 0;
+    font-size:24px;
+}
+
+.quiz{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.question{
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.option{
+    background:#f7f7f7;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid transparent;
+}
+
+.option:hover{
+    background:#dcefdc;
+}
+
+.correct{
+    background:#c8f7c5 !important;
+    border:2px solid green;
+}
+
+.incorrect{
+    background:#ffcaca !important;
+    border:2px solid red;
+}
+
+.feedback{
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+    font-weight:bold;
+}
+
+.good{
+    background:#d4edda;
+    color:#155724;
+}
+
+.bad{
+    background:#f8d7da;
+    color:#721c24;
+}
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BLOQUE 6</h1>
+<p>Bienio Liberal y Reformas (1931-1933)</p>
+</header>
+
+<div class="container">
+
+<div class="score">
+Puntuación: <span id="score">0</span> / 30
+</div>
+
+<div class="info">
+
+<h2>Contenido del bloque</h2>
+
+<div class="temas">
+
+<div class="tema">Manuel Azaña</div>
+<div class="tema">Autonomía de Cataluña</div>
+<div class="tema">Reforma militar</div>
+<div class="tema">Reforma de la Iglesia</div>
+<div class="tema">Reforma educativa</div>
+<div class="tema">Enseñanza laica</div>
+<div class="tema">Misiones Pedagógicas</div>
+<div class="tema">Reforma agraria</div>
+<div class="tema">Latifundios</div>
+<div class="tema">Terratenientes</div>
+
+</div>
+
+</div>
+
+<div class="section-title">
+PREGUNTAS TIPO TEST · BLOQUE 6
+</div>
+
+<div id="quiz-container"></div>
+
+</div>
+
+<footer>
+España en el primer tercio del siglo XX
+</footer>
+
+<script>
+
+const preguntas = [
+
+{
+pregunta:"1. ¿Cómo se llama el periodo 1931-33 en las diapositivas?",
+opciones:[
+"Bienio liberal",
+"Bienio conservador",
+"Frente Popular",
+"Restauración"
+],
+correcta:0,
+feedback:"✔ Correcto. El periodo 1931-33 se llama Bienio liberal."
+},
+
+{
+pregunta:"2. ¿Cómo era el gobierno durante el Bienio liberal?",
+opciones:[
+"De izquierdas",
+"De derechas",
+"Militar",
+"Monárquico"
+],
+correcta:0,
+feedback:"✔ Correcto. El gobierno era de izquierdas."
+},
+
+{
+pregunta:"3. ¿Quién presidía el gobierno?",
+opciones:[
+"Manuel Azaña",
+"Franco",
+"Primo de Rivera",
+"Gil Robles"
+],
+correcta:0,
+feedback:"✔ Correcto. El gobierno estaba presidido por Manuel Azaña."
+},
+
+{
+pregunta:"4. ¿Qué autonomía fue aprobada?",
+opciones:[
+"La autonomía para Cataluña",
+"La autonomía para Francia",
+"La autonomía para Marruecos",
+"La autonomía para Italia"
+],
+correcta:0,
+feedback:"✔ Correcto. Se aprobó la autonomía para Cataluña."
+},
+
+{
+pregunta:"5. ¿Quiénes controlarán la Generalitat?",
+opciones:[
+"Macià y Lluis Companys",
+"Franco y Mola",
+"Azaña y Alcalá Zamora",
+"Gil Robles y Calvo Sotelo"
+],
+correcta:0,
+feedback:"✔ Correcto. La Generalitat fue controlada por Macià y Lluis Companys."
+},
+
+{
+pregunta:"6. ¿Qué era la Generalitat según las diapositivas?",
+opciones:[
+"El Gobierno autónomo de Cataluña",
+"El ejército republicano",
+"El Congreso",
+"El Gobierno provisional"
+],
+correcta:0,
+feedback:"✔ Correcto. La Generalitat era el Gobierno autónomo de Cataluña."
+},
+
+{
+pregunta:"7. ¿Qué reforma aparece relacionada con el ejército?",
+opciones:[
+"La reforma militar",
+"La reforma agraria",
+"La reforma educativa",
+"La reforma religiosa"
+],
+correcta:0,
+feedback:"✔ Correcto. Aparece la reforma militar."
+},
+
+{
+pregunta:"8. ¿Qué se estableció para los militares?",
+opciones:[
+"Un juramento de fidelidad a la República",
+"Un juramento al rey",
+"Una reforma agraria",
+"Una huelga general"
+],
+correcta:0,
+feedback:"✔ Correcto. Se estableció un juramento de fidelidad a la República."
+},
+
+{
+pregunta:"9. ¿Qué podían hacer los oficiales que no quisieran jurar fidelidad?",
+opciones:[
+"Acceder a la jubilación",
+"Ser presidentes",
+"Entrar en el Congreso",
+"Formar partidos"
+],
+correcta:0,
+feedback:"✔ Correcto. Podían acceder a la jubilación."
+},
+
+{
+pregunta:"10. ¿Qué se redujo con la reforma militar?",
+opciones:[
+"El número de oficiales",
+"El número de colegios",
+"El número de carreteras",
+"El número de partidos"
+],
+correcta:0,
+feedback:"✔ Correcto. Se redujo el número de oficiales."
+},
+
+{
+pregunta:"11. ¿Qué intentaba evitar la reforma militar?",
+opciones:[
+"Posibles traidores",
+"Las elecciones",
+"Las reformas educativas",
+"Los sindicatos"
+],
+correcta:0,
+feedback:"✔ Correcto. Intentaba evitar posibles traidores."
+},
+
+{
+pregunta:"12. ¿Qué reforma aparece relacionada con la Iglesia?",
+opciones:[
+"La reforma de la Iglesia",
+"La reforma industrial",
+"La reforma bancaria",
+"La reforma militar"
+],
+correcta:0,
+feedback:"✔ Correcto. Aparece la reforma de la Iglesia."
+},
+
+{
+pregunta:"13. ¿Qué se prohibió ejercer a las órdenes religiosas?",
+opciones:[
+"La enseñanza",
+"El voto",
+"La agricultura",
+"La política internacional"
+],
+correcta:0,
+feedback:"✔ Correcto. Se prohibió ejercer la enseñanza."
+},
+
+{
+pregunta:"14. ¿Qué órdenes religiosas aparecen entre paréntesis?",
+opciones:[
+"Jesuitas, dominicas y teresianos",
+"Franciscanos y militares",
+"Socialistas y republicanos",
+"Monárquicos y militares"
+],
+correcta:0,
+feedback:"✔ Correcto. Aparecen jesuitas, dominicas y teresianos."
+},
+
+{
+pregunta:"15. ¿Qué se retiró a las órdenes religiosas?",
+opciones:[
+"Las aportaciones económicas del Estado",
+"Las tierras de cultivo",
+"Las carreteras",
+"Las industrias"
+],
+correcta:0,
+feedback:"✔ Correcto. Se retiraron las aportaciones económicas del Estado."
+},
+
+{
+pregunta:"16. ¿Qué compañía fue disuelta?",
+opciones:[
+"La Compañía de Jesús",
+"La Telefónica Nacional",
+"La Falange",
+"La CEDA"
+],
+correcta:0,
+feedback:"✔ Correcto. Se disolvió la Compañía de Jesús."
+},
+
+{
+pregunta:"17. ¿Qué reforma aparece relacionada con la educación?",
+opciones:[
+"La reforma educativa",
+"La reforma bancaria",
+"La reforma militar",
+"La reforma industrial"
+],
+correcta:0,
+feedback:"✔ Correcto. Aparece la reforma educativa."
+},
+
+{
+pregunta:"18. ¿Por qué tipo de enseñanza se apostó?",
+opciones:[
+"La enseñanza laica",
+"La enseñanza militar",
+"La enseñanza religiosa",
+"La enseñanza privada"
+],
+correcta:0,
+feedback:"✔ Correcto. Se apostó por la enseñanza laica."
+},
+
+{
+pregunta:"19. ¿Qué se crearon durante la reforma educativa?",
+opciones:[
+"Nuevos institutos y colegios",
+"Nuevas guerras",
+"Nuevos ejércitos",
+"Nuevos partidos"
+],
+correcta:0,
+feedback:"✔ Correcto. Se crearon nuevos institutos y colegios."
+},
+
+{
+pregunta:"20. ¿Qué actividad aparece relacionada con la II República?",
+opciones:[
+"Las Misiones Pedagógicas",
+"La Semana Trágica",
+"La Guerra Civil",
+"El desastre de Annual"
+],
+correcta:0,
+feedback:"✔ Correcto. Aparecen las Misiones Pedagógicas."
+},
+
+{
+pregunta:"21. ¿Qué pregunta aparece en las diapositivas sobre las Misiones Pedagógicas?",
+opciones:[
+"¿Cuál era el objetivo de las Misiones Pedagógicas?",
+"¿Quién ganó la Guerra Civil?",
+"¿Qué fue el franquismo?",
+"¿Qué era el turnismo?"
+],
+correcta:0,
+feedback:"✔ Correcto. Esa pregunta aparece literalmente."
+},
+
+{
+pregunta:"22. ¿Qué otra pregunta aparece sobre las Misiones Pedagógicas?",
+opciones:[
+"¿Qué zonas de España eran la preferencia de esta iniciativa?",
+"¿Quién proclamó la República?",
+"¿Qué fue la Falange?",
+"¿Qué fue el desastre de Annual?"
+],
+correcta:0,
+feedback:"✔ Correcto. Esa pregunta aparece literalmente."
+},
+
+{
+pregunta:"23. ¿Qué reforma aparece relacionada con el campo español?",
+opciones:[
+"La reforma agraria",
+"La reforma educativa",
+"La reforma militar",
+"La reforma bancaria"
+],
+correcta:0,
+feedback:"✔ Correcto. Aparece la reforma agraria."
+},
+
+{
+pregunta:"24. ¿Cómo trabajaba la mayoría de la población del campo?",
+opciones:[
+"De jornaleros sin tierra",
+"De empresarios",
+"De militares",
+"De industriales"
+],
+correcta:0,
+feedback:"✔ Correcto. Trabajaban de jornaleros sin tierra."
+},
+
+{
+pregunta:"25. ¿Cómo eran los salarios de los jornaleros?",
+opciones:[
+"Bajísimos",
+"Muy altos",
+"Estables",
+"Europeos"
+],
+correcta:0,
+feedback:"✔ Correcto. Percibían salarios bajísimos."
+},
+
+{
+pregunta:"26. ¿Qué estableció la reforma agraria?",
+opciones:[
+"La expropiación de los latifundios",
+"La creación de nuevos bancos",
+"La disolución del Congreso",
+"La restauración de la monarquía"
+],
+correcta:0,
+feedback:"✔ Correcto. Estableció la expropiación de los latifundios."
+},
+
+{
+pregunta:"27. ¿Entre quiénes se repartirían las tierras?",
+opciones:[
+"Entre los campesinos",
+"Entre los militares",
+"Entre los empresarios",
+"Entre los caciques"
+],
+correcta:0,
+feedback:"✔ Correcto. Las tierras se repartirían entre los campesinos."
+},
+
+{
+pregunta:"28. ¿En qué querían convertirse los jornaleros?",
+opciones:[
+"En pequeños propietarios",
+"En militares",
+"En ministros",
+"En industriales"
+],
+correcta:0,
+feedback:"✔ Correcto. Querían convertirse en pequeños propietarios."
+},
+
+{
+pregunta:"29. ¿Qué grupos vieron amenazados sus intereses?",
+opciones:[
+"Militares, monárquicos, Iglesia y terratenientes",
+"Republicanos y socialistas",
+"Anarquistas y sindicatos",
+"Estudiantes y profesores"
+],
+correcta:0,
+feedback:"✔ Correcto. Esos grupos vieron amenazados sus intereses."
+},
+
+{
+pregunta:"30. ¿Qué generó la adopción de todas estas medidas?",
+opciones:[
+"Numerosos enemigos",
+"La proclamación del rey",
+"El final de la República",
+"La victoria de Franco"
+],
+correcta:0,
+feedback:"✔ Correcto. Las medidas generaron numerosos enemigos."
+}
+
+];
+
+const container = document.getElementById("quiz-container");
+
+let score = 0;
+let answered = [];
+
+preguntas.forEach((q,index)=>{
+
+const quiz = document.createElement("div");
+quiz.className="quiz";
+
+let opcionesHTML="";
+
+q.opciones.forEach((opcion,i)=>{
+
+opcionesHTML += `
+<div class="option" onclick="checkAnswer(this,${i===q.correcta},${index})">
+${String.fromCharCode(65+i)}) ${opcion}
+</div>
+`;
+
+});
+
+quiz.innerHTML = `
+<div class="question">${q.pregunta}</div>
+${opcionesHTML}
+<div id="feedback${index}" class="feedback"></div>
+`;
+
+container.appendChild(quiz);
+
+});
+
+function checkAnswer(element,correct,id){
+
+if(answered.includes(id)) return;
+
+answered.push(id);
+
+const feedback = document.getElementById("feedback"+id);
+
+if(correct){
+
+element.classList.add("correct");
+
+feedback.style.display="block";
+feedback.classList.add("good");
+feedback.innerHTML=preguntas[id].feedback;
+
+score++;
+
+document.getElementById("score").innerText=score;
+
+}else{
+
+element.classList.add("incorrect");
+
+feedback.style.display="block";
+feedback.classList.add("bad");
+feedback.innerHTML="❌ Incorrecto. Revisa literalmente las diapositivas.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
